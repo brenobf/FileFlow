@@ -1,4 +1,4 @@
-# FileFlow — rganizador Inteligente de Arquivos
+# FileFlow — Organizador Inteligente de Arquivos
 
 Organizador de arquivos para o terminal, escrito em Python puro. O FileFlow analisa uma pasta, classifica cada arquivo pela extensão e o move para uma subpasta da categoria correspondente (`Documentos`, `Imagens`, `Vídeos`...), sempre mostrando antes o que será feito e só agindo com a sua confirmação explícita.
 

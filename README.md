@@ -207,7 +207,3 @@ A suíte automatizada usa pastas temporárias (`tempfile`), sem tocar em arquivo
 - Interface gráfica (por exemplo, Tkinter).
 - Testes em CI (GitHub Actions) com Windows, Linux e macOS.
 - Organização adicional por data (ano/mês).
-
-## Licença
-
-Distribuído sob a licença MIT. Consulte o arquivo [LICENSE](LICENSE).

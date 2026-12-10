@@ -111,46 +111,6 @@ Digite SIM para confirmar ou pressione Enter para cancelar:
 
 Qualquer resposta diferente de `SIM` cancela a operação sem mover nada. Após a organização, um relatório JSON é salvo automaticamente em `data/reports/`.
 
-## Exemplo de funcionamento
-
-Saída real de uma execução sobre uma pasta de teste em que `Documentos/trabalho.pdf` já existia:
-
-```
-[INFO] Analisando diretório...
-----------------------------------------
-RELATÓRIO DE SIMULAÇÃO
-----------------------------------------
-[INFO] 10 arquivos encontrados.
-[INFO] 8 categorias identificadas.
-
-Operações planejadas:
-  documento.zip  ->  Compactados/documento.zip
-  imagem.png  ->  Imagens/imagem.png
-  LEIAME  ->  Outros/LEIAME
-  musica.mp3  ->  Músicas/musica.mp3
-  planilha.xlsx  ->  Planilhas/planilha.xlsx
-  programa.py  ->  Programas/programa.py
-  trabalho.pdf  ->  Documentos/trabalho_1.pdf
-  video.mp4  ->  Vídeos/video.mp4
-  ...
-
-Conflitos de nome (o arquivo será renomeado, nada será sobrescrito):
-  trabalho.pdf  ->  trabalho_1.pdf
-
-Arquivos ignorados:
-  .desktop.ini (arquivo oculto ou de sistema)
-
-[INFO] 9 arquivos seriam movimentados.
-----------------------------------------
-[SIMULAÇÃO] Nenhum arquivo foi movimentado até aqui.
-[CONFIRMAÇÃO] A pasta abaixo será modificada:
-  ...\Downloads
-  9 arquivo(s) serão movidos para subpastas. Nada será excluído.
-Digite SIM para confirmar ou pressione Enter para cancelar: SIM
-...
-[SUCESSO] Organização concluída.
-```
-
 ## Categorias
 
 | Categoria | Extensões |
@@ -197,13 +157,3 @@ A suíte automatizada usa pastas temporárias (`tempfile`), sem tocar em arquivo
 - O histórico e os relatórios ficam em `data/`, usam nomes de pastas e caminhos relativos de arquivos para reduzir exposição de caminhos absolutos. Essa pasta é ignorada pelo Git.
 - **Metadados entre volumes**: o fallback Linux preserva modo, horários e atributos estendidos disponíveis. A cópia Windows de fluxos alternativos NTFS (ADS) e ACLs precisa ser validada em Windows real; não há teste Windows neste ambiente.
 - **Arquivos ainda abertos**: em Linux/macOS, um processo pode continuar escrevendo em um arquivo aberto após a movimentação. O FileFlow revalida o snapshot, mas não consegue detectar universalmente todos os handles abertos.
-
-## Possíveis melhorias futuras
-
-- Desfazer a última organização a partir do relatório JSON.
-- Categorias personalizadas em um arquivo JSON externo.
-- Modo recursivo opcional, com limite de profundidade.
-- Argumentos de linha de comando (`--simular`, `--pasta`) para uso em scripts.
-- Interface gráfica (por exemplo, Tkinter).
-- Testes em CI (GitHub Actions) com Windows, Linux e macOS.
-- Organização adicional por data (ano/mês).

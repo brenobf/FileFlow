@@ -68,7 +68,7 @@ FileFlow/
 ## Instalação
 
 ```powershell
-git clone https://github.com/<seu-usuario>/FileFlow.git
+git clone https://github.com/brenobf/FileFlow.git
 cd FileFlow
 python --version
 ```

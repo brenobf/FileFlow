@@ -1,0 +1,2 @@
+# O FileFlow utiliza apenas a biblioteca padrão do Python (3.11 ou superior).
+# Nenhuma dependência externa é necessária.
